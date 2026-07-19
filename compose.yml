@@ -1,0 +1,16 @@
+services:
+  webapp:
+    build: .
+    ports:
+      - "5173:5173"
+    volumes:
+      # Synchronisation en temps réel de ton code Mac vers le conteneur
+      - .:/app
+      # On isole les node_modules du conteneur pour éviter les conflits avec le Mac
+      - /app/node_modules
+    environment:
+      - AI_BASE_URL=http://host.docker.internal:11434/v1
+      - AI_API_KEY=ollama
+      - MODEL_NAME=ornith:9b
+      # Ces variables permettront à Prisma/SQLite de savoir où créer la base
+      - DATABASE_URL=file:/app/prisma/dev.db
