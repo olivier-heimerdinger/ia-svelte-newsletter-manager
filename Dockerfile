@@ -2,7 +2,10 @@ FROM node:22-slim
 
 WORKDIR /app
 
-# On installe d'abord les dépendances pour optimiser le cache Docker
+# Seul OpenSSL est requis
+RUN apt-get update -y && apt-get install -y openssl
+
+# On installe d'abord les dépendances
 COPY package*.json ./
 RUN npm install
 
@@ -12,5 +15,5 @@ COPY . .
 # On expose le port de développement de Vite/SvelteKit
 EXPOSE 5173
 
-# Lancement en mode dev, en autorisant les connexions externes (--host)
+# Lancement en mode dev
 CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
